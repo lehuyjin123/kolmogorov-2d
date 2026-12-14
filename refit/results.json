@@ -1,0 +1,74 @@
+{
+  "post_hoc": true,
+  "rng_seed": 20261217,
+  "draws": 2000,
+  "unique_training_multiplicities": 397,
+  "train_events": 28,
+  "test_events": 118,
+  "all_all": {
+    "fit_eligible_only": false,
+    "score_eligible_only": false,
+    "fit_windows": 2988,
+    "score_windows": 23904,
+    "AP_A": 0.06221235311735828,
+    "AP_A_change": 0.08403235363706586,
+    "AP_gain": 0.02182000051970758,
+    "fixed_fit_gain_p025_p975": [
+      0.011876274451136431,
+      0.04098727328190389
+    ],
+    "refit_gain_p025_p975": [
+      0.01142091045119007,
+      0.05342269049115328
+    ],
+    "change_standardized_coefficient": 1.1169896005735955,
+    "refit_coefficient_p025_p975": [
+      0.6953527120793633,
+      1.446429382656537
+    ]
+  },
+  "all_eligible": {
+    "fit_eligible_only": false,
+    "score_eligible_only": true,
+    "fit_windows": 2988,
+    "score_windows": 23065,
+    "AP_A": 0.2525218782320577,
+    "AP_A_change": 0.20545337624210777,
+    "AP_gain": -0.04706850198994991,
+    "fixed_fit_gain_p025_p975": [
+      -0.08347801339171683,
+      -0.012194307232326451
+    ],
+    "refit_gain_p025_p975": [
+      -0.09114031286594775,
+      0.007390833841651962
+    ],
+    "change_standardized_coefficient": 1.1169896005735955,
+    "refit_coefficient_p025_p975": [
+      0.6953527120793633,
+      1.446429382656537
+    ]
+  },
+  "eligible_eligible": {
+    "fit_eligible_only": true,
+    "score_eligible_only": true,
+    "fit_windows": 2811,
+    "score_windows": 23065,
+    "AP_A": 0.2525218782320577,
+    "AP_A_change": 0.2640572223671617,
+    "AP_gain": 0.011535344135104042,
+    "fixed_fit_gain_p025_p975": [
+      0.0067544445149773785,
+      0.015453559125614452
+    ],
+    "refit_gain_p025_p975": [
+      -0.025897059001533787,
+      0.02735819745934217
+    ],
+    "change_standardized_coefficient": 0.19062108251128418,
+    "refit_coefficient_p025_p975": [
+      -0.3259986002082094,
+      0.5522268472671243
+    ]
+  }
+}

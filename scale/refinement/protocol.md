@@ -1,0 +1,9 @@
+# Xác nhận trên lưới mịn và kiểm tra chi phí báo động
+
+Lập sau khi thấy kết quả 96 quỹ đạo kiểm tra tại ε = 0,10 trên lưới 64². Không thay đổi mô hình hay dữ liệu huấn luyện. Giữ hai hàm điểm học từ 96 quỹ đạo của scale tại ε = 0, lưới 64². Tín hiệu A và mức giảm bình phương A được tính từ hai thời điểm t và t−1. Giới hạn thời điểm chấm ở D(t) ≤ 0,20. So sánh mô hình được khớp trên cùng điều kiện này với mô hình khớp toàn bộ thời gian.
+
+## Trước khi chạy
+- Tăng lên 96², bước 0,01, vẫn lấy mẫu mỗi 0,1. Kiểm tra cả 3 thiết bị so với CPU trong một đơn vị đầu tiên ở mỗi ngoại lực. Sử dụng cùng seed mới 3000–3095 cho bốn giá trị ε = 0,10 (chính), 0, 0,20 và 0,30 (thăm dò). Không gộp bốn nhóm làm số mẫu độc lập. Giữ tiêu chí chất lượng, quy tắc nhãn, thời lượng và thời gian bỏ đầu như scale. Không đánh giá độ hội tụ bằng việc so từng điểm trạng thái ở thời gian dài.
+- Chỉ tiêu chính là chênh lệch AP giữa mô hình A kèm mức giảm và mô hình A đơn, cùng khớp trên phần đủ điều kiện, ở ε = 0,10. Báo khoảng 95% theo 5.000 lần lấy mẫu lại quỹ đạo kiểm tra, cố định mô hình. Kiểm tra xem khoảng có nằm hoàn toàn trên 0 không. Các chỉ tiêu còn lại là mô tả bổ sung.
+- Tách hai câu hỏi về báo động. (1) Trên đường ROC thực nghiệm dùng tối đa một báo giả trên 100 đơn vị thời gian mô phỏng có quyết định, so tỷ lệ đợt được báo đúng trong khoảng dự báo đã định. Khi có k báo giả, được sử dụng mọi dự báo đúng đứng trước báo giả thứ k+1. Đây là so sánh xếp hạng hậu kiểm. (2) Lấy ngưỡng theo cùng ngân sách báo giả từ tập huấn luyện, khóa ngưỡng đó rồi đo tỷ lệ bắt đợt và báo giả thực tế trên dữ liệu mới. Báo thêm các mức 0,25, 0,50 và 2. Mỗi thời điểm là một quyết định, không gộp liên tiếp. Đếm trên tổng 498 thời điểm mỗi quỹ đạo, kể cả lúc hệ thống im lặng. Không đổi cửa sổ dự báo để tăng số lần đúng.
+- So sánh cả với D, D biến thiên và A khi đã quan sát D. Không khẳng định sự mới lạ hay quan hệ nhân quả vật lý. Các ngoại lực phụ không dùng để chọn mô hình tốt nhất.

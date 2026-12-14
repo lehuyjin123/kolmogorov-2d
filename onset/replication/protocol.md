@@ -1,0 +1,9 @@
+# Kiểm tra khi thay cả dữ liệu học lẫn dữ liệu đánh giá
+
+Kế hoạch trước khi chạy trên các seed dưới đây. Kiểm tra đầu ở ε = 0,10 cho chênh AP +0,03147 với khoảng 95% chứa 0. Không dùng lại tập học hoặc kiểm tra đó trong ước lượng mới.
+
+- Tạo tám bộ huấn luyện tách rời, mỗi bộ 96 quỹ đạo 64² ε = 0 với seed liên tiếp từ 5000 đến 5767. Tạo một tập kiểm tra gồm 384 quỹ đạo mới, seed 6000–6383, lưới 96² ε = 0,10. Giữ thời lượng, bước, kiểm tra năng lượng và tiêu chí đợt như lần trước. Không dừng sớm hoặc tăng mẫu dựa trên kết quả.
+- Giữ nguyên 37 biến và XGBoost của [phép so ban đầu](../protocol.md). Cùng mỗi bộ học tạo mô hình nhị phân 240 và 480 cây, hai hồi quy 240 cây cho U và V. Thêm đối chứng hồi quy trực tiếp biên 240 cây. Ghi dự báo thật từng lần học, ngưỡng phát báo học trong mẫu như cũ và kết quả trên tập kiểm tra chung.
+- Chỉ tiêu chính là trung bình số học qua tám bộ học của AP hai cực đại trừ AP nhị phân 240 cây, mỗi AP gộp mọi quyết định đủ điều kiện của 384 quỹ đạo. Không lấy trung bình dự báo trước khi tính AP. Xếp theo điểm liên tục, gộp điểm bằng nhau. Đối chiếu phụ với nhị phân 480 cây, hồi quy biên và chỉ dùng V.
+- Bootstrap hai chiều với 5.000 lượt. Mỗi lượt lấy tám bộ học có hoàn lại, đồng thời lấy 384 quỹ đạo kiểm tra có hoàn lại. Dùng cùng lượt kiểm tra cho mọi bộ học và mọi mô hình. Tính hiệu AP ghép cặp trên tập kiểm tra lấy lại rồi mới lấy trung bình theo trọng số bộ học. Báo phân vị 2,5% và 97,5%, chỉ ủng hộ ưu thế nếu cận dưới lớn hơn 0. Báo từng bộ học và độ nhạy bỏ lần lượt một bộ. Chỉ tám bộ học nên cận có thể thiếu ổn định. Đây là bất định của **trung bình**, không phải khoảng dự đoán cho một lần học mới.
+- Chỉ tiêu phụ là số lần bắt đợt và báo giả dùng ngưỡng đặt từ tập huấn luyện với ngân sách danh nghĩa một báo giả trên 100 đơn vị. Chưa hiệu chỉnh ngưỡng trên dữ liệu độc lập. Không kết luận hai thuật toán có chi phí như nhau.

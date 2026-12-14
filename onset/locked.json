@@ -1,0 +1,117 @@
+{
+  "version": "3.2.0",
+  "params": {
+    "tree_method": "hist",
+    "max_bin": 256,
+    "max_depth": 4,
+    "learning_rate": 0.06,
+    "min_child_weight": 1.0,
+    "reg_lambda": 1.0,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "nthread": 6,
+    "device": "cpu",
+    "seed": 1213
+  },
+  "n": 45440,
+  "events": 298,
+  "thresholds": {
+    "linear": -2.3515312700932096,
+    "all_binary": -4.150236129760742,
+    "all_binary480": -5.231560707092285,
+    "all_two_peaks": -0.016286519169807445,
+    "all_margin": -0.016178125515580177,
+    "all_late_only": 0.1924341768026352,
+    "D_binary": -1.8006205558776855,
+    "D_binary480": -2.1346070766448975,
+    "D_two_peaks": -0.014865589141845714,
+    "D_margin": -0.01934668980538845,
+    "D_late_only": 0.19819264113903046
+  },
+  "features": {
+    "all": [
+      "D_lag0",
+      "A_lag0",
+      "E_lag0",
+      "P_lag0",
+      "D_lag1",
+      "A_lag1",
+      "E_lag1",
+      "P_lag1",
+      "dD_lag1",
+      "dA_lag1",
+      "dE_lag1",
+      "dP_lag1",
+      "D_lag2",
+      "A_lag2",
+      "E_lag2",
+      "P_lag2",
+      "dD_lag2",
+      "dA_lag2",
+      "dE_lag2",
+      "dP_lag2",
+      "D_lag5",
+      "A_lag5",
+      "E_lag5",
+      "P_lag5",
+      "dD_lag5",
+      "dA_lag5",
+      "dE_lag5",
+      "dP_lag5",
+      "D_lag10",
+      "A_lag10",
+      "E_lag10",
+      "P_lag10",
+      "dD_lag10",
+      "dA_lag10",
+      "dE_lag10",
+      "dP_lag10",
+      "earliest_step"
+    ],
+    "D": [
+      "D_lag0",
+      "D_lag1",
+      "dD_lag1",
+      "D_lag2",
+      "dD_lag2",
+      "D_lag5",
+      "dD_lag5",
+      "D_lag10",
+      "dD_lag10",
+      "earliest_step"
+    ]
+  },
+  "linear": {
+    "mu": [
+      0.6317143119826716,
+      0.0004805357944443803
+    ],
+    "sd": [
+      0.08413207521141293,
+      0.03177921034185321
+    ],
+    "b": [
+      -7.508696004938494,
+      -1.7106193283950917,
+      0.3039174409262226
+    ],
+    "threshold_logit": -2.7358326400267954
+  },
+  "files": {
+    "D_U.json": "ff33bcf5ba83cd7d0a9ffbaac0b99f593715e4b70b31e33ea2dc8e424a6b9676",
+    "D_V.json": "43621a40c205fb29f5e2d30c0f3da87f07bda1491d490d23bfc8afe07aa0d0c9",
+    "D_binary.json": "383991e2f4a17450dfdea1ab35839cd9b9222f339e3c60dacd58863955b86924",
+    "D_binary480.json": "3d4da1d5eae542361e1012694b83022207a265c7b4fcf3b69a0bd56713a787a3",
+    "D_margin.json": "f554c81183035b4421cb283b0ea8cb4745820d6e0651de6bf60b40e37ca9ed3b",
+    "all_U.json": "da6b800eab194535cf57a97274fab92ee806fc08b80b53f8fe6a5d790d08e73e",
+    "all_V.json": "dc34db5d40382e265ed5c89418a1376448c578ec61de754b05bbdff10bc2cb95",
+    "all_binary.json": "7a597b0f25ae82be7ba6fd79d7f9fce7cd04aa6fc7b2c09c468a4fe7a3a79ae3",
+    "all_binary480.json": "0f9e8848d6e5d21ce519e1d8f2b04c08a026a30047cf74bc77875fb5a6c81e2e",
+    "all_margin.json": "e1d33647aa72525e4bcc7cf133aaddce894e0a9a378329586913d8e0deea6fc1"
+  },
+  "train_files": {
+    "fit_0.npz": "f41b86b54639dd4ab01cd477a5a834bf99b217828814bdeaab1ab159f3c75800",
+    "fit_1.npz": "a57203d360fb59311850cc28219d65f49a1e4c21d95f046b5e5768e71d3e4ada",
+    "fit_2.npz": "1364a1725bdb0d7c820f590b11a0d942ecde737f85a1e034db9804428607c39d"
+  }
+}

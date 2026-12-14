@@ -1,0 +1,16 @@
+{
+  "laminar_Linf": 4.107825191113079e-15,
+  "advection_Linf": 8.43769498715119e-15,
+  "nonlinear_energy_residual": 4.85722573273506e-17,
+  "nonlinear_enstrophy_residual": 2.7755575615628914e-16,
+  "eps_0.0": {
+    "max_vorticity_rel_L2": 0.0007879291478242528,
+    "max_D_rel": 1.2899963558354877e-05,
+    "min_temporal_order": 2.999995753943408
+  },
+  "eps_0.1": {
+    "max_vorticity_rel_L2": 0.0008251618990736902,
+    "max_D_rel": 1.2987507468809056e-05,
+    "min_temporal_order": 2.9999694444752034
+  }
+}

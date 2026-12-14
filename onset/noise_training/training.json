@@ -1,0 +1,28 @@
+{
+  "sd": [
+    0.03788368305064131,
+    0.11864941139153119,
+    0.035383956769142536,
+    0.03896905630989962
+  ],
+  "events": 2384,
+  "n": 363458,
+  "hashes": {
+    "aug_binary.json": "438f47c408d7c6894c007f53e24b25493c68bb4cddb869995548d092e1dcdb7f",
+    "aug_U.json": "e1fb38a06caaa508193ad827fddb7114a3dff6940cdd062528a5274d6d34d91b",
+    "aug_V.json": "5b96fc1e34677c6186e8c19a84ff2377f28ab741f60be83c6757385e822c7e61"
+  },
+  "params": {
+    "tree_method": "hist",
+    "max_bin": 256,
+    "max_depth": 4,
+    "learning_rate": 0.06,
+    "min_child_weight": 1.0,
+    "reg_lambda": 1.0,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "nthread": 6,
+    "device": "cpu",
+    "seed": 1213
+  }
+}

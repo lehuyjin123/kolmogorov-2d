@@ -1,0 +1,39 @@
+1 Tesla P100-PCIE-16GB 4 0.1 0.015s
+2 Tesla P100-PCIE-16GB 4 0.1 0.015s
+0 Tesla V100-SXM2-16GB 4 0.1 0.010s
+0 Tesla V100-SXM2-16GB 32 0.1 20.691s
+block_00_0.npz residual 8.969830435572419e-07 temp [51, 51, 66]
+0 Tesla V100-SXM2-16GB 32 0.1 21.736s
+block_01_0.npz residual 1.1446698249847531e-06 temp [55, 56, 67]
+1 Tesla P100-PCIE-16GB 32 0.1 45.331s
+2 Tesla P100-PCIE-16GB 32 0.1 45.409s
+block_00_1.npz residual 1.7323153096059037e-06 temp [54, 54, 75]
+block_00_2.npz residual 1.249801886218845e-06 temp [54, 54, 75]
+0 Tesla V100-SXM2-16GB 32 0.1 22.816s
+block_02_0.npz residual 6.589411579408645e-07 temp [58, 59, 66]
+0 Tesla V100-SXM2-16GB 32 0.1 23.034s
+block_03_0.npz residual 1.4944811661190809e-06 temp [60, 61, 66]
+1 Tesla P100-PCIE-16GB 32 0.1 45.334s
+2 Tesla P100-PCIE-16GB 32 0.1 45.406s
+block_01_1.npz residual 1.2286000485708658e-06 temp [59, 60, 76]
+block_01_2.npz residual 1.6329092231625034e-06 temp [58, 60, 77]
+0 Tesla V100-SXM2-16GB 32 0.1 23.413s
+block_04_0.npz residual 2.1782337585121903e-06 temp [62, 63, 65]
+1 Tesla P100-PCIE-16GB 32 0.1 45.331s
+2 Tesla P100-PCIE-16GB 32 0.1 45.398s
+block_02_1.npz residual 2.468824319829971e-06 temp [62, 64, 69]
+block_02_2.npz residual 1.0717953895717711e-06 temp [61, 63, 69]
+0 Tesla V100-SXM2-16GB 32 0.1 23.660s
+block_05_0.npz residual 1.3759360393639904e-06 temp [63, 64, 65]
+1 Tesla P100-PCIE-16GB 32 0.1 45.331s
+2 Tesla P100-PCIE-16GB 32 0.1 45.372s
+block_03_1.npz residual 1.8390788014831516e-06 temp [64, 66, 48]
+block_03_2.npz residual 1.739225738337075e-06 temp [64, 65, 48]
+1 Tesla P100-PCIE-16GB 32 0.1 45.329s
+2 Tesla P100-PCIE-16GB 32 0.1 45.371s
+block_04_1.npz residual 1.7448816200426113e-06 temp [65, 68, 45]
+block_04_2.npz residual 8.385016190794631e-07 temp [65, 67, 45]
+1 Tesla P100-PCIE-16GB 32 0.1 45.324s
+2 Tesla P100-PCIE-16GB 32 0.1 45.381s
+block_05_1.npz residual 1.2693680366043093e-06 temp [66, 69, 44]
+block_05_2.npz residual 6.846324468614768e-07 temp [65, 68, 44]

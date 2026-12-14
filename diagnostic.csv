@@ -1,0 +1,7 @@
+epsilon,model,windows,high_in_window,onsets,alarms,already_high,hit_high_in_window,hit_onset
+0.0,A,4980,333,44,100,100,100,0
+0.0,A_change,4980,333,44,96,67,93,9
+0.0,A_lt_0.4,4980,333,44,357,249,316,39
+0.1,A,4980,261,23,80,77,80,0
+0.1,A_change,4980,261,23,67,51,63,1
+0.1,A_lt_0.4,4980,261,23,284,217,252,21

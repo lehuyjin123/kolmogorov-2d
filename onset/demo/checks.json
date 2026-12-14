@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "clean",
+    "noise": 0.0,
+    "windows": 1000,
+    "eligible": 958,
+    "alarms": 7,
+    "max_error": 0.0
+  },
+  {
+    "kind": "clean",
+    "noise": 0.01,
+    "windows": 1000,
+    "eligible": 957,
+    "alarms": 7,
+    "max_error": 0.0
+  },
+  {
+    "kind": "clean",
+    "noise": 0.05,
+    "windows": 1000,
+    "eligible": 957,
+    "alarms": 3,
+    "max_error": 0.0
+  },
+  {
+    "kind": "augmented",
+    "noise": 0.0,
+    "windows": 1000,
+    "eligible": 946,
+    "alarms": 5,
+    "max_error": 0.0
+  },
+  {
+    "kind": "augmented",
+    "noise": 0.01,
+    "windows": 1000,
+    "eligible": 946,
+    "alarms": 6,
+    "max_error": 0.0
+  },
+  {
+    "kind": "augmented",
+    "noise": 0.05,
+    "windows": 1000,
+    "eligible": 946,
+    "alarms": 5,
+    "max_error": 0.0
+  },
+  {
+    "kind": "augmented",
+    "noise": 0.1,
+    "windows": 1000,
+    "eligible": 947,
+    "alarms": 4,
+    "max_error": 0.0
+  }
+]

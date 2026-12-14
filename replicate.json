@@ -1,0 +1,173 @@
+{
+  "replicate": {
+    "N": 23904,
+    "events": 118,
+    "prevalence": 0.004936412315930388,
+    "mean_D": 0.11294293348039867,
+    "high_in_window": 952,
+    "seeds": 48,
+    "AP": {
+      "A": [
+        0.06221235311735828,
+        0.05320771131428941,
+        0.0749520782346571
+      ],
+      "A_change": [
+        0.08403235363706586,
+        0.07041555444207775,
+        0.10549386308539191
+      ],
+      "gain": [
+        0.02182000051970758,
+        0.011759951320926323,
+        0.038870719977825645
+      ]
+    },
+    "A": {
+      "hits": 0,
+      "false_alarms": 314,
+      "alarms": 314,
+      "recall": 0.0,
+      "false_per_100": 1.3135876840696117,
+      "precision": 0.0,
+      "already_high": 310,
+      "high_in_window": 314
+    },
+    "A_change": {
+      "hits": 15,
+      "false_alarms": 246,
+      "alarms": 261,
+      "recall": 0.1271186440677966,
+      "false_per_100": 1.0291164658634537,
+      "precision": 0.05747126436781609,
+      "already_high": 187,
+      "high_in_window": 244
+    },
+    "A_lt_0.4": {
+      "hits": 101,
+      "false_alarms": 963,
+      "alarms": 1064,
+      "recall": 0.8559322033898306,
+      "false_per_100": 4.028614457831325,
+      "precision": 0.09492481203007519,
+      "already_high": 736,
+      "high_in_window": 912
+    },
+    "A_lt_0.4_D_le_0.2": {
+      "hits": 101,
+      "false_alarms": 227,
+      "alarms": 328,
+      "recall": 0.8559322033898306,
+      "false_per_100": 0.9496318607764391,
+      "precision": 0.3079268292682927,
+      "already_high": 0,
+      "high_in_window": 225
+    }
+  },
+  "coarse4": {
+    "N": 1992,
+    "events": 10,
+    "prevalence": 0.0050200803212851405,
+    "mean_D": 0.11284291637991332,
+    "high_in_window": 80,
+    "seeds": 4,
+    "AP": {
+      "A": 0.06691901377712005,
+      "A_change": 0.10534419076252106,
+      "gain": 0.038425176985401016
+    },
+    "A": {
+      "hits": 0,
+      "false_alarms": 25,
+      "alarms": 25,
+      "recall": 0.0,
+      "false_per_100": 1.2550200803212852,
+      "precision": 0.0,
+      "already_high": 25,
+      "high_in_window": 25
+    },
+    "A_change": {
+      "hits": 1,
+      "false_alarms": 16,
+      "alarms": 17,
+      "recall": 0.1,
+      "false_per_100": 0.8032128514056225,
+      "precision": 0.058823529411764705,
+      "already_high": 11,
+      "high_in_window": 16
+    },
+    "A_lt_0.4": {
+      "hits": 10,
+      "false_alarms": 87,
+      "alarms": 97,
+      "recall": 1.0,
+      "false_per_100": 4.367469879518072,
+      "precision": 0.10309278350515463,
+      "already_high": 65,
+      "high_in_window": 80
+    },
+    "A_lt_0.4_D_le_0.2": {
+      "hits": 10,
+      "false_alarms": 22,
+      "alarms": 32,
+      "recall": 1.0,
+      "false_per_100": 1.104417670682731,
+      "precision": 0.3125,
+      "already_high": 0,
+      "high_in_window": 20
+    }
+  },
+  "fine4": {
+    "N": 1992,
+    "events": 9,
+    "prevalence": 0.004518072289156626,
+    "mean_D": 0.11223844024175371,
+    "high_in_window": 82,
+    "seeds": 4,
+    "AP": {
+      "A": 0.06302884290596186,
+      "A_change": 0.10091451984834338,
+      "gain": 0.03788567694238151
+    },
+    "A": {
+      "hits": 0,
+      "false_alarms": 33,
+      "alarms": 33,
+      "recall": 0.0,
+      "false_per_100": 1.6566265060240963,
+      "precision": 0.0,
+      "already_high": 31,
+      "high_in_window": 33
+    },
+    "A_change": {
+      "hits": 2,
+      "false_alarms": 24,
+      "alarms": 26,
+      "recall": 0.2222222222222222,
+      "false_per_100": 1.2048192771084338,
+      "precision": 0.07692307692307693,
+      "already_high": 19,
+      "high_in_window": 26
+    },
+    "A_lt_0.4": {
+      "hits": 7,
+      "false_alarms": 83,
+      "alarms": 90,
+      "recall": 0.7777777777777778,
+      "false_per_100": 4.166666666666667,
+      "precision": 0.07777777777777778,
+      "already_high": 68,
+      "high_in_window": 80
+    },
+    "A_lt_0.4_D_le_0.2": {
+      "hits": 7,
+      "false_alarms": 15,
+      "alarms": 22,
+      "recall": 0.7777777777777778,
+      "false_per_100": 0.7530120481927711,
+      "precision": 0.3181818181818182,
+      "already_high": 0,
+      "high_in_window": 18
+    }
+  }
+}
