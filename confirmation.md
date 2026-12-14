@@ -1,12 +1,12 @@
-# Phép kiểm tra xác nhận thứ tự hai mô hình
+# Confirmation of the model ranking
 
-Phân tích bổ sung sau khi đã xem 48 quỹ đạo ở lần lặp cho thấy thứ tự hai mô hình đảo chiều khi chỉ chấm những thời điểm D(t) ≤ 0,20. Kế hoạch này được viết trước khi tạo 32 quỹ đạo mới. Không chọn thêm đặc trưng, ngưỡng hoặc nhóm kiểm tra sau khi thấy kết quả của lần xác nhận.
+A post hoc analysis of the 48 replication trajectories suggested that restricting evaluation to D(t) ≤ 0.20 reversed the ranking. We wrote this plan before generating 32 fresh trajectories. Freeze features, thresholds and cohorts before inspecting confirmation results.
 
-- Chạy đúng 32 seed 500–531, mỗi seed một quỹ đạo, ε = 0,10, Re = 40. Giữ lưới 64², bước 0,02, khởi động 150 đơn vị, quan sát 500 đơn vị cách nhau 0,1 để so sánh trực tiếp. Các hệ số đã khớp ở seed 100–105 lưu trong metrics.json, không khớp lại.
-- Giữ định nghĩa nhãn và dự báo t = 1…498 của protocol.md. Cùng hai bộ điểm xếp hạng, chấm (i) tất cả thời điểm và (ii) chỉ khi D(t) ≤ 0,20. Chênh lệch là AP của mô hình có biến mức giảm năng lượng trừ AP của mô hình chỉ dùng biên độ. Dự đoán trước khi chạy là chênh lệch dương ở (i) và âm ở (ii).
-- Dùng 2.000 lần bootstrap nguyên quỹ đạo với bộ sinh số NumPy seed 20261215. Mỗi lần giữ nguyên cặp giữa hai mô hình và hai cách chấm. Báo cả hai chênh lệch và hiệu (i) trừ (ii) kèm khoảng phân vị 95% riêng rẽ. Gọi là đảo chiều rõ trên mẫu mới nếu cả hai khoảng của chênh lệch AP cùng nằm hẳn về phía dấu dự đoán. Đây là tiêu chuẩn mô tả cục bộ, các khoảng chưa hiệu chỉnh cho nhiều so sánh.
-- Giữ kết quả tách riêng khỏi 48 quỹ đạo đã xem. Xác nhận bằng điều kiện đầu mới chỉ kiểm tra độ lặp trong cùng bộ mô phỏng, cùng họ ngoại lực và cùng định nghĩa đợt.
+- Use one trajectory per seed 500–531, ε = 0.10, Re = 40, 64², step 0.02, burn-in 150, observation length 500 and sampling interval 0.1. Read the frozen coefficients fitted on seeds 100–105 from `metrics.json`.
+- Follow [the pilot protocol](protocol.md) for labels and decisions t = 1…498. Evaluate the same scores at all times and at D(t) ≤ 0.20. We expect AP with energy loss minus amplitude-only AP to be positive in the first case and negative in the second.
+- Use 2,000 paired whole-trajectory bootstrap draws with NumPy seed 20261215. Pair both methods and scoring rules. Report separate 95% percentile intervals for both gains and their difference (all minus eligible). Require both gain intervals to lie wholly on their predicted sides of zero for a clear reversal. This descriptive criterion lacks multiplicity adjustment.
+- Keep the 32 trajectories separate from the earlier 48. Fresh initial states test repeatability within this simulator, forcing family and event rule.
 
-## Bổ sung trước khi xem dữ liệu mới
+## Amendment before inspecting new data
 
-Sau khi khởi động tiến trình mô phỏng nhưng trước khi đọc bất kỳ dữ liệu nào từ các seed 500–531, nhóm phản biện cho biết nếu học lại hệ số trên nhóm D(t) ≤ 0,20 thì kết quả ở 48 quỹ đạo có thể thay đổi. Do vậy thêm **một phép đối chứng phụ riêng**. Chỉ dùng các thời điểm D(t) ≤ 0,20 của tập khớp cũ 100–105 để tính lại trung bình, độ lệch chuẩn và hệ số mô hình hai biến với cùng mức phạt. Trên các thời điểm đủ điều kiện của 32 quỹ đạo mới, so AP mô hình này với hai mô hình cố định bằng cùng các mẫu bootstrap trên. Dự đoán biến bổ sung có ích nếu khớp riêng cho đúng nhóm dự báo. Không dùng đối chứng phụ để thay đổi hai mô hình chính hoặc tiêu chuẩn đảo chiều.
+After simulations started but before anyone read seeds 500–531, reviewers suggested that refitting on eligible decisions might alter the earlier result. Add one secondary control. Recompute means, standard deviations and two-feature coefficients using only eligible decisions on seeds 100–105 with the same penalty. Compare its eligible AP with both frozen models on the 32 new trajectories using the same draws. We expect the feature to help under matched eligibility. Retain the original primary models and reversal criterion.

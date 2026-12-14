@@ -1,26 +1,26 @@
-# Đánh đổi giữa dữ liệu sạch và khả năng chịu nhiễu
+# Clean accuracy and robustness to noise
 
-[Kế hoạch trước khi chạy](protocol.md) · [Bảng đầy đủ](metrics.csv) · [Các khoảng 95%](results.json) · [Thử dự báo](../demo/README.md)
+[Protocol](protocol.md) · [Full table](metrics.csv) · [95% intervals](results.json) · [Forecast demo](../demo/README.md)
 
-Thí nghiệm trước cho thấy chỉ đổi cách đặt ngưỡng chưa đủ để phục hồi số đợt bắt được khi cảm biến có nhiễu. Ở đây thêm nhiễu ngay từ lúc huấn luyện cả hai họ mô hình. Mỗi chuỗi học gốc có tám bản, hai bản cho mỗi mức 0%, 1%, 2,5% và 5% độ lệch chuẩn riêng của kênh. Trọng số mỗi bản là 1/8. Đây vẫn là 96 quỹ đạo học, không nhân số điều kiện đầu lên tám lần.
+Recalibrating cutoffs alone previously failed to restore detection under noise. Here both model families train with eight copies per original trajectory, two at each of 0%, 1%, 2.5% and 5% of each channel's standard deviation. Each copy weighs 1/8. The training set still has 96 independent initial states.
 
-Dùng 192 quỹ đạo mới chứa 538 đợt để đặt ngưỡng, 384 quỹ đạo mới khác có 1.081 đợt để chấm. Ngân sách danh nghĩa là 0,10 báo giả trên 100 lần ra quyết định. Đặt lại ngưỡng cho từng mô hình và mức nhiễu. Báo giả tính trên toàn bộ 191.232 thời điểm. Bảng dưới so cùng kiến trúc hai cực đại.
+Calibrate separately for each method and noise level on 192 fresh trajectories with 538 onsets. Evaluate on another 384 with 1,081 onsets. The nominal budget is 0.10 false alarms per 100 decisions across 191,232 times. The table compares two versions of the same two-maxima architecture.
 
-| Nhiễu kiểm tra | Đợt bắt được, học sạch | Đợt bắt được, học thêm nhiễu | Báo giả, học sạch → học thêm nhiễu | Chênh tỷ lệ bắt đợt, điểm phần trăm |
+| Test noise | Clean training hits | Augmented hits | False alarms, clean → augmented | Recall change, percentage points |
 |---|---:|---:|---:|---:|
-| **5%** | 371 | 592 | 206 → 193 | **+20,44 [14,53, 26,78]** |
-| 0% | 720 | 666 | 201 → 192 | −5,00 [−8,79, −2,62] |
-| 1% | 677 | 664 | 209 → 188 | −1,20 [−5,70, 2,97] |
-| 10% | 259 | 491 | 197 → 190 | +21,46 [14,78, 25,94] |
+| **5%** | 371 | 592 | 206 → 193 | **+20.44 [14.53, 26.78]** |
+| 0% | 720 | 666 | 201 → 192 | −5.00 [−8.79, −2.62] |
+| 1% | 677 | 664 | 209 → 188 | −1.20 [−5.70, 2.97] |
+| 10% | 259 | 491 | 197 → 190 | +21.46 [14.78, 25.94] |
 
-**Kết quả chính ở 5%.** Tỷ lệ bắt đợt tăng từ 34,32% lên 54,76%. Tức là bắt thêm 221 đợt, đồng thời ít hơn 13 báo giả trong mẫu chấm này. Khoảng của chênh số báo giả trên 100 thời điểm [−0,04393, 0,02772] chứa 0, nên chưa kết luận được giảm báo giả. Ở phép đo sạch, mô hình học với nhiễu lại bắt ít hơn 54 đợt. Các mức dùng chung quỹ đạo và nhiễu chuẩn tắc sau khi co giãn.
+**Primary result at 5%.** Recall rose from 34.32% to 54.76%, giving 221 extra hits with 13 fewer false alarms. The interval for false-alarm change per 100 [−0.04393, 0.02772] includes zero. A reduction remains uncertain. On clean measurements augmentation lost 54 hits. Levels share trajectories and rescaled standard normal draws.
 
-**Đối chứng quan trọng.** Bộ phân loại nhị phân 240 cây cũng hưởng lợi từ huấn luyện nhiễu. Tại 5%, số đợt bắt được tăng từ 427 lên 612, báo giả giảm từ 226 xuống 214. So hai mô hình đều học với nhiễu, hai cực đại bắt ít hơn 20 đợt và báo giả ít hơn 21. Khoảng 95% của chênh tỷ lệ bắt đợt là [−7,30, 3,94] điểm phần trăm. Ở mức này kết quả mạnh nhất thuộc về cách huấn luyện, chưa phân biệt được mô hình nào tốt hơn.
+**Classifier control.** At 5%, augmenting the 240-tree classifier raised hits from 427 to 612 and reduced false alarms from 226 to 214. Comparing augmented models, two maxima caught 20 fewer onsets with 21 fewer false alarms. The recall difference interval [−7.30, 3.94] percentage points supports no clear preference. The evidence for training with noise is stronger.
 
-Các khoảng dùng 5.000 lượt lấy mẫu lại cả tập đặt ngưỡng và tập chấm theo quỹ đạo, giữ nguyên mô hình. XGBoost khớp lại trên số dòng lớn hơn, với dữ liệu đo bị nhiễu và yêu cầu đồng thời đủ điều kiện theo D sạch và D đo được. Không tách được hoàn toàn tác dụng của từng thay đổi. Chưa thử nhiễu tương quan theo thời gian, độ trễ hoặc lệch chuẩn hệ thống.
+Intervals use 5,000 whole-trajectory draws of calibration and evaluation cohorts with fixed models. XGBoost refitting changes row count, measurement noise and the requirement for both clean and observed D to be eligible. Their effects remain entangled. Temporal correlation, delay and systematic bias remain untested.
 
-## Tái lập
+## Reproduction
 
-Từ thư mục này, chạy `python -B check.py` để kiểm tra mảng, nhãn, toàn bộ điều kiện D quan sát, các khoảng và 96 trường hợp đặt ngưỡng. Chạy `python3 -B augment.py --train` rồi `python3 -B augment.py --test` trên bản sao có dữ liệu và phiên bản thư viện như [hướng dẫn](../REPRODUCE.md). Muốn tạo lại quỹ đạo, chạy `python3 -B collect_new.py` trên bản sao trống các tệp block_??_?.npz và có bộ giải fine.
+Run `python -B check.py` here to verify arrays, labels, observed-D eligibility, intervals and 96 cutoff cases. In a copy with the [specified data and environment](../REPRODUCE.md), run `python3 -B augment.py --train` followed by `python3 -B augment.py --test`. To regenerate trajectories, run `python3 -B collect_new.py` in a copy with fine and without block_??_?.npz.
 
-pred_??.npz lưu điểm thô, nhãn, điều kiện báo, ngưỡng và kết quả lấy mẫu lại. Dòng đầu tiên trên chiều lấy mẫu là ước lượng gốc. [Mã suy luận thuần Python](../demo/forecast.py) đọc hai tệp aug_U.json và aug_V.json để dùng mô hình hồi quy này.
+pred_??.npz stores raw scores, labels, eligibility, cutoffs and bootstrap results. The first draw is the original estimate. [Standard Python inference](../demo/forecast.py) reads aug_U.json and aug_V.json.
